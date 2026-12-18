@@ -1,48 +1,83 @@
-# Kurohana Sushi House - Cardapio Digital
+# Kurohana Sushi House: Cardápio Digital
 
-Site de cardapio digital com visual vintage, construido com HTML + CSS + JavaScript puro.
+Cardápio digital de um restaurante japonês, com visual vintage (bordô escuro, tipografia de jornal antigo), preços em ienes e um painel de administração para editar os pratos. Feito só com **HTML, CSS e JavaScript puro**, sem frameworks.
 
-## Estrutura
+**Stack:** HTML · CSS · JavaScript · JSON
 
-- `index.html`: experiencia publica do cardapio
-- `admin.html`: painel local para editar itens e exportar JSON
-- `data/menu.json`: fonte unica de dados (categorias e itens)
-- `assets/css/styles.css`: tema, layout, responsividade e acessibilidade
-- `assets/js/app.js`: busca, filtros, ordenacao e modal da pagina publica
-- `assets/js/admin.js`: CRUD local, validacao, import/export JSON
-- `assets/js/utils.js`: utilitarios compartilhados
+## Funcionalidades
 
-## Como executar localmente
+**Cardápio (`index.html`):**
 
-`fetch("data/menu.json")` exige servidor local. Rode um dos comandos abaixo na raiz do projeto:
+- Busca de pratos pelo nome.
+- Filtros por categoria, preço e avaliação.
+- Ordenação dos resultados.
+- Modal com os detalhes de cada prato.
+- Layout responsivo para celular, tablet e desktop.
+
+**Painel admin (`admin.html`):**
+
+- Criar, editar e remover pratos com validação dos campos.
+- Importar um `menu.json` e exportar a versão atualizada (`menu.updated.json`).
+
+## Como rodar
+
+O cardápio carrega os dados com `fetch("data/menu.json")`, e isso não funciona abrindo o HTML direto pelo explorador de arquivos. Rode um servidor local na raiz do projeto:
+
+**Com Python:**
 
 ```bash
-python3 -m http.server 8080
+python -m http.server 8080
 ```
 
 Depois acesse:
 
-- `http://localhost:8080/index.html`
-- `http://localhost:8080/admin.html`
+- Cardápio: http://localhost:8080/index.html
+- Painel admin: http://localhost:8080/admin.html
 
-## Contrato do JSON
+**Com VS Code:** instale a extensão **Live Server**, clique com o botão direito no `index.html` e escolha *Open with Live Server*.
 
-`data/menu.json` usa:
+## Como atualizar o cardápio
 
-- `meta.restaurantName`
-- `meta.currency` (JPY)
-- `meta.locale`
-- `meta.lastUpdated`
-- `categories[]` com `id`, `name`, `order`
-- `items[]` com `id`, `categoryId`, `name`, `price`, `image`, `rating`, `description`
+1. Abra `admin.html`.
+2. Crie, edite ou remova os pratos.
+3. Clique em exportar para baixar o JSON atualizado.
+4. Substitua `data/menu.json` pelo arquivo baixado e publique de novo.
 
-## Fluxo de administracao (MVP)
+## Formato do `data/menu.json`
 
-1. Abrir `admin.html`.
-2. Criar/editar/remover itens localmente.
-3. Exportar o JSON atualizado.
-4. Substituir `data/menu.json` no deploy e publicar novamente.
+| Campo | Conteúdo |
+|---|---|
+| `meta.restaurantName` | Nome do restaurante |
+| `meta.currency` | Moeda (JPY) |
+| `meta.locale` | Idioma/formatação |
+| `meta.lastUpdated` | Data da última atualização |
+| `categories[]` | `id`, `name`, `order` |
+| `items[]` | `id`, `categoryId`, `name`, `price`, `image`, `rating`, `description` |
 
-## Deploy estatico
+## Estrutura
 
-Pode ser publicado em hosts estaticos como GitHub Pages, Netlify ou Vercel static.
+| Arquivo | O que é |
+|---|---|
+| `index.html` | Cardápio público |
+| `admin.html` | Painel para editar os itens e exportar o JSON |
+| `data/menu.json` | Fonte única de dados (categorias e itens) |
+| `assets/css/styles.css` | Tema, layout, responsividade e acessibilidade |
+| `assets/js/app.js` | Busca, filtros, ordenação e modal do cardápio |
+| `assets/js/admin.js` | Cadastro local, validação, importação e exportação do JSON |
+| `assets/js/utils.js` | Funções compartilhadas |
+| `prd.md` | Documento de requisitos do produto (PRD) |
+| `docs/diagramas/` | Diagramas UML em Mermaid |
+
+## Documentação
+
+- [PRD: requisitos do produto](prd.md)
+- Diagramas (o GitHub mostra os arquivos `.mmd` como texto; para ver o desenho, cole o conteúdo no [Mermaid Live](https://mermaid.live)):
+  - [Caso de uso: listagem](docs/diagramas/diagrama-caso-de-uso-listagem.mmd)
+  - [Caso de uso: cenário](docs/diagramas/diagrama-caso-de-uso-cenario.mmd)
+  - [Diagrama de classes](docs/diagramas/diagrama-de-classe.mmd)
+  - [Sequência: usuário](docs/diagramas/diagrama-sequencia-usuario.mmd)
+  - [Sequência: admin](docs/diagramas/diagrama-sequencia-admin.mmd)
+
+## Deploy
+
+Por ser um site estático, pode ser publicado no GitHub Pages, Netlify ou Vercel.
